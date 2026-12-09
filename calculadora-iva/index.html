@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de IVA Chile (19%) — Calcular Neto y Bruto Online</title>
+  <meta name="description" content="Calculadora de IVA 19% en Chile. Convierte fácilmente de valor Neto a Bruto (+IVA) y extrae el IVA incluido de un monto total al instante.">
+  <meta name="robots" content="index, follow">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Calculadora de IVA 19% Chile",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CLP" }
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Calculadora de IVA Chile (19%)</h1>
+    <p>Calcula valores Netos, Brutos y el desglose exacto del 19% de Impuesto al Valor Agregado para facturas y boletas.</p>
+    <nav class="main-nav">
+      <a href="../">Honorarios</a>
+      <a href="./" class="active">IVA (19%)</a>
+      <a href="../retenciones/">Retenciones</a>
+      <a href="../conversor-uf-utm/">UF / UTM Hoy</a>
+      <a href="../sueldo-liquido/">Sueldo Líquido</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="ad-slot">Espacio AdSense Responsivo Superior</div>
+
+    <section class="calc-card">
+      <h2 class="calc-title">Conversor Neto / Bruto con IVA</h2>
+      <p class="calc-subtitle">Ingresa el monto y selecciona si deseas sumar o descontar el 19% de IVA.</p>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="iva-monto">Monto en Pesos ($ CLP)</label>
+          <input type="number" id="iva-monto" placeholder="Ej: 100000" min="0" oninput="calcularIVA()">
+        </div>
+        <div class="form-group">
+          <label for="iva-modo">Operación</label>
+          <select id="iva-modo" onchange="calcularIVA()">
+            <option value="neto_a_bruto">El monto es NETO (Sumar 19% IVA)</option>
+            <option value="bruto_a_neto">El monto es BRUTO / Total (Extraer IVA incluido)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="results-box">
+        <div class="result-row">
+          <span class="result-label">Valor Neto (sin IVA):</span>
+          <span class="result-value" id="res-iva-neto">$0</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">IVA (19%):</span>
+          <span class="result-value" id="res-iva-impuesto">$0</span>
+        </div>
+        <div class="result-row highlight">
+          <span class="result-label">Monto Total (Bruto con IVA):</span>
+          <span class="result-value" id="res-iva-bruto">$0</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-copy" onclick="copiar()">Copiar desglose</button>
+        <button class="btn-clear" onclick="document.getElementById('iva-monto').value='';calcularIVA();">Limpiar</button>
+      </div>
+
+      <div class="coffee-box">
+        <p>☕ <strong>¿Te sirvió este cálculo?</strong> Mantengo esta herramienta gratis y actualizada. Si te ahorró tiempo, puedes invitarme un café:</p>
+        <a href="https://mpago.la/TU_LINK_AQUI" target="_blank" rel="noopener noreferrer" class="btn-mp">Invitar un café vía Mercado Pago</a>
+      </div>
+    </section>
+
+    <div class="ad-slot">Espacio AdSense Intermedio</div>
+
+    <article class="seo-content">
+      <h2>¿Cómo calcular el 19% de IVA en Chile?</h2>
+      <p>En Chile, la tasa general del Impuesto al Valor Agregado (IVA) es del <strong>19%</strong> sobre el valor neto de ventas y servicios afectos.</p>
+      <ul>
+        <li><strong>Obtener Total desde Neto:</strong> Multiplica el valor neto por <code>1,19</code>.</li>
+        <li><strong>Obtener Neto desde Total (Bruto):</strong> Divide el precio final por <code>1,19</code>. Un error común es restar el 19% directo al bruto, lo que arroja un monto incorrecto.</li>
+      </ul>
+      <div class="formula-box">Ejemplo: Boleta por $59.500 total → $59.500 / 1,19 = $50.000 Neto + $9.500 IVA.</div>
+    </article>
+  </main>
+
+  <footer>
+    <p>Calculadoras Tributarias Chile — Herramienta informativa independiente del SII.</p>
+    <p style="margin-top:0.5rem;">
+      <a href="../privacidad.html">Política de Privacidad</a> |
+      <a href="../aviso-legal.html">Aviso Legal</a> |
+      <a href="../contacto.html">Contacto</a>
+    </p>
+  </footer>
+
+  <script>
+    const clp = new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 });
+    function calcularIVA() {
+      const monto = parseFloat(document.getElementById('iva-monto').value) || 0;
+      const modo = document.getElementById('iva-modo').value;
+      let neto = 0, iva = 0, bruto = 0;
+      if (monto > 0) {
+        if (modo === 'neto_a_bruto') {
+          neto = monto;
+          iva = Math.round(neto * 0.19);
+          bruto = neto + iva;
+        } else {
+          bruto = monto;
+          neto = Math.round(bruto / 1.19);
+          iva = bruto - neto;
+        }
+      }
+      document.getElementById('res-iva-neto').textContent = clp.format(neto);
+      document.getElementById('res-iva-impuesto').textContent = clp.format(iva);
+      document.getElementById('res-iva-bruto').textContent = clp.format(bruto);
+    }
+    function copiar() {
+      const t = `Cálculo IVA 19%:\nNeto: ${document.getElementById('res-iva-neto').textContent}\nIVA: ${document.getElementById('res-iva-impuesto').textContent}\nTotal Bruto: ${document.getElementById('res-iva-bruto').textContent}`;
+      navigator.clipboard.writeText(t).then(() => alert('Copiado al portapapeles'));
+    }
+  </script>
+</body>
+</html>
