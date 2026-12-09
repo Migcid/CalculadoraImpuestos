@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora Boleta de Honorarios Chile 2026 (Retención 15,25% SII)</title>
+  <meta name="description" content="Calcula gratis tu Boleta de Honorarios en Chile para 2026 con retención del 15,25% del SII. Convierte de monto Líquido a Bruto y de Bruto a Líquido al instante.">
+  <meta name="robots" content="index, follow">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Calculadora Boleta de Honorarios Chile 2026",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CLP" }
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Calculadora Boleta de Honorarios Chile 2026</h1>
+    <p>Calcula el monto bruto o líquido exacto con la retención vigente del 15,25% del SII (Ley 21.133).</p>
+    <nav class="main-nav">
+      <a href="./" class="active">Honorarios</a>
+      <a href="./calculadora-iva/">IVA (19%)</a>
+      <a href="./retenciones/">Retenciones</a>
+      <a href="./conversor-uf-utm/">UF / UTM Hoy</a>
+      <a href="./sueldo-liquido/">Sueldo Líquido</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="ad-slot">Espacio AdSense Responsivo Superior</div>
+
+    <section class="calc-card">
+      <h2 class="calc-title">Simulador de Honorarios SII</h2>
+      <p class="calc-subtitle">Selecciona si conoces el monto líquido que deseas recibir o el total bruto de la boleta.</p>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="hon-monto">Monto en Pesos ($ CLP)</label>
+          <input type="number" id="hon-monto" placeholder="Ej: 500000" min="0" oninput="calcularHonorarios()">
+        </div>
+        <div class="form-group">
+          <label for="hon-modo">Tipo de cálculo</label>
+          <select id="hon-modo" onchange="calcularHonorarios()">
+            <option value="liquido_a_bruto">Quiero recibir este monto LÍQUIDO (calcular Bruto)</option>
+            <option value="bruto_a_liquido">Emitiré la boleta por este monto BRUTO (calcular Líquido)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="hon-tasa">Año / Porcentaje de Retención</label>
+          <select id="hon-tasa" onchange="calcularHonorarios()">
+            <option value="0.1525" selected>Año 2026 — 15,25% (Vigente)</option>
+            <option value="0.145">Año 2025 — 14,50%</option>
+            <option value="0.16">Año 2027 — 16,00%</option>
+            <option value="0.17">Año 2028+ — 17,00% (Tope legal)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="results-box">
+        <div class="result-row">
+          <span class="result-label">Monto Bruto (Total Boleta):</span>
+          <span class="result-value" id="res-hon-bruto">$0</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Retención SII (<span id="res-hon-pct">15,25%</span>):</span>
+          <span class="result-value" id="res-hon-retencion">$0</span>
+        </div>
+        <div class="result-row highlight">
+          <span class="result-label">Monto Líquido a Recibir:</span>
+          <span class="result-value" id="res-hon-liquido">$0</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-copy" onclick="copiar()">Copiar desglose</button>
+        <button class="btn-clear" onclick="document.getElementById('hon-monto').value='';calcularHonorarios();">Limpiar</button>
+      </div>
+
+      <div class="coffee-box">
+        <p>☕ <strong>¿Te sirvió este cálculo?</strong> Mantengo esta herramienta gratis y actualizada. Si te ahorró tiempo, puedes invitarme un café:</p>
+        <a href="https://mpago.la/TU_LINK_AQUI" target="_blank" rel="noopener noreferrer" class="btn-mp">Invitar un café vía Mercado Pago</a>
+      </div>
+    </section>
+
+    <div class="ad-slot">Espacio AdSense Intermedio</div>
+
+    <article class="seo-content">
+      <h2>¿Cómo calcular una Boleta de Honorarios en Chile en 2026?</h2>
+      <p>De acuerdo con la <strong>Ley N° 21.133</strong>, la retención de impuestos en las boletas de honorarios electrónicas en Chile aumenta un 0,75% cada año para financiar las cotizaciones previsionales y de salud de los trabajadores independientes. Durante todo el año <strong>2026</strong>, la retención obligatoria es del <strong>15,25%</strong>.</p>
+      <h3>Fórmulas aplicadas</h3>
+      <ul>
+        <li><strong>De Líquido a Bruto:</strong> Divide el monto líquido pactado por <code>0,8475</code>.</li>
+        <li><strong>De Bruto a Líquido:</strong> Multiplica el monto total de la boleta por <code>0,8475</code>.</li>
+      </ul>
+      <div class="formula-box">Ejemplo: Para recibir $600.000 líquidos → $600.000 / 0,8475 = $707.965 Bruto.</div>
+      <table>
+        <thead>
+          <tr><th>Año</th><th>Retención SII</th><th>Factor Divisor</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2025</td><td>14,50%</td><td>0,8550</td></tr>
+          <tr><td><strong>2026 (Actual)</strong></td><td><strong>15,25%</strong></td><td><strong>0,8475</strong></td></tr>
+          <tr><td>2027</td><td>16,00%</td><td>0,8400</td></tr>
+          <tr><td>2028+</td><td>17,00%</td><td>0,8300</td></tr>
+        </tbody>
+      </table>
+    </article>
+  </main>
+
+  <footer>
+    <p>Calculadoras Tributarias Chile — Herramienta informativa independiente del SII.</p>
+    <p style="margin-top:0.5rem;">
+      <a href="./privacidad.html">Política de Privacidad</a> |
+      <a href="./aviso-legal.html">Aviso Legal</a> |
+      <a href="./contacto.html">Contacto</a>
+    </p>
+  </footer>
+
+  <script>
+    const clp = new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 });
+    function calcularHonorarios() {
+      const monto = parseFloat(document.getElementById('hon-monto').value) || 0;
+      const modo = document.getElementById('hon-modo').value;
+      const tasa = parseFloat(document.getElementById('hon-tasa').value);
+      let bruto = 0, retencion = 0, liquido = 0;
+      if (monto > 0) {
+        if (modo === 'liquido_a_bruto') {
+          liquido = monto;
+          bruto = Math.round(liquido / (1 - tasa));
+          retencion = bruto - liquido;
+        } else {
+          bruto = monto;
+          retencion = Math.round(bruto * tasa);
+          liquido = bruto - retencion;
+        }
+      }
+      document.getElementById('res-hon-pct').textContent = (tasa * 100).toFixed(2).replace('.', ',') + '%';
+      document.getElementById('res-hon-bruto').textContent = clp.format(bruto);
+      document.getElementById('res-hon-retencion').textContent = clp.format(retencion);
+      document.getElementById('res-hon-liquido').textContent = clp.format(liquido);
+    }
+    function copiar() {
+      const t = `Boleta Honorarios (${document.getElementById('res-hon-pct').textContent}):\nBruto: ${document.getElementById('res-hon-bruto').textContent}\nRetención: ${document.getElementById('res-hon-retencion').textContent}\nLíquido: ${document.getElementById('res-hon-liquido').textContent}`;
+      navigator.clipboard.writeText(t).then(() => alert('Copiado al portapapeles'));
+    }
+  </script>
+</body>
+</html>
