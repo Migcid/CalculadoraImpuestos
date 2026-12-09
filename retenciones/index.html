@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Retenciones de Impuestos Chile — Porcentaje Personalizado</title>
+  <meta name="description" content="Calcula retenciones de impuestos, retención parcial de IVA o descuentos porcentuales en Chile. Permite calcular monto base o líquido final fácilmente.">
+  <meta name="robots" content="index, follow">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Calculadora de Retenciones de Impuestos Chile",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CLP" }
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Calculadora de Retenciones de Impuestos</h1>
+    <p>Calcula retenciones parciales de IVA, impuestos adicionales o cualquier porcentaje de retención en contratos y facturas.</p>
+    <nav class="main-nav">
+      <a href="../">Honorarios</a>
+      <a href="../calculadora-iva/">IVA (19%)</a>
+      <a href="./" class="active">Retenciones</a>
+      <a href="../conversor-uf-utm/">UF / UTM Hoy</a>
+      <a href="../sueldo-liquido/">Sueldo Líquido</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="ad-slot">Espacio AdSense Responsivo Superior</div>
+
+    <section class="calc-card">
+      <h2 class="calc-title">Simulador de Retención Personalizada</h2>
+      <p class="calc-subtitle">Ingresa el monto base y el porcentaje de retención aplicable a tu operación.</p>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="ret-monto">Monto Base ($ CLP)</label>
+          <input type="number" id="ret-monto" placeholder="Ej: 250000" min="0" oninput="calcularRetencion()">
+        </div>
+        <div class="form-group">
+          <label for="ret-tasa">Porcentaje de Retención (%)</label>
+          <input type="number" id="ret-tasa" value="15.25" step="0.01" min="0" max="99" oninput="calcularRetencion()">
+        </div>
+        <div class="form-group">
+          <label for="ret-modo">Dirección del cálculo</label>
+          <select id="ret-modo" onchange="calcularRetencion()">
+            <option value="descontar">Descontar porcentaje del monto ingresado</option>
+            <option value="recargar">Calcular monto bruto para cubrir la retención</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="results-box">
+        <div class="result-row">
+          <span class="result-label">Monto Bruto / Base Total:</span>
+          <span class="result-value" id="res-ret-bruto">$0</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Monto Retenido (<span id="res-ret-pct">15,25%</span>):</span>
+          <span class="result-value" id="res-ret-monto">$0</span>
+        </div>
+        <div class="result-row highlight">
+          <span class="result-label">Monto Final Líquido:</span>
+          <span class="result-value" id="res-ret-liquido">$0</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-copy" onclick="copiar()">Copiar desglose</button>
+        <button class="btn-clear" onclick="document.getElementById('ret-monto').value='';calcularRetencion();">Limpiar</button>
+      </div>
+
+      <div class="coffee-box">
+        <p>☕ <strong>¿Te sirvió este cálculo?</strong> Mantengo esta herramienta gratis y actualizada. Si te ahorró tiempo, puedes invitarme un café:</p>
+        <a href="https://mpago.la/TU_LINK_AQUI" target="_blank" rel="noopener noreferrer" class="btn-mp">Invitar un café vía Mercado Pago</a>
+      </div>
+    </section>
+
+    <div class="ad-slot">Espacio AdSense Intermedio</div>
+
+    <article class="seo-content">
+      <h2>¿Cuándo se aplican otras retenciones de impuestos en Chile?</h2>
+      <p>Además de la retención general de las boletas de honorarios, existen operaciones comerciales en Chile sujetas a tasas específicas de retención o impuestos adicionales:</p>
+      <ul>
+        <li><strong>Cambio de Sujeto del IVA:</strong> En sectores como construcción, agricultura, chatarra o productos silvestres, el comprador retiene total o parcialmente el 19% de IVA (por ejemplo, retención parcial del 8% o 12% según resolución del SII).</li>
+        <li><strong>Impuesto Adicional (Remesas al exterior):</strong> Pagos por servicios digitales, software o asesorías prestadas desde el extranjero pueden estar afectos a tasas específicas (15%, 20% o 35% según convenios de doble tributación).</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer>
+    <p>Calculadoras Tributarias Chile — Herramienta informativa independiente del SII.</p>
+    <p style="margin-top:0.5rem;">
+      <a href="../privacidad.html">Política de Privacidad</a> |
+      <a href="../aviso-legal.html">Aviso Legal</a> |
+      <a href="../contacto.html">Contacto</a>
+    </p>
+  </footer>
+
+  <script>
+    const clp = new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 });
+    function calcularRetencion() {
+      const monto = parseFloat(document.getElementById('ret-monto').value) || 0;
+      const tasaPct = parseFloat(document.getElementById('ret-tasa').value) || 0;
+      const tasa = tasaPct / 100;
+      const modo = document.getElementById('ret-modo').value;
+      let bruto = 0, retenido = 0, liquido = 0;
+      if (monto > 0 && tasa < 1) {
+        if (modo === 'descontar') {
+          bruto = monto;
+          retenido = Math.round(bruto * tasa);
+          liquido = bruto - retenido;
+        } else {
+          liquido = monto;
+          bruto = Math.round(liquido / (1 - tasa));
+          retenido = bruto - liquido;
+        }
+      }
+      document.getElementById('res-ret-pct').textContent = tasaPct.toFixed(2).replace('.', ',') + '%';
+      document.getElementById('res-ret-bruto').textContent = clp.format(bruto);
+      document.getElementById('res-ret-monto').textContent = clp.format(retenido);
+      document.getElementById('res-ret-liquido').textContent = clp.format(liquido);
+    }
+    function copiar() {
+      const t = `Cálculo Retención (${document.getElementById('res-ret-pct').textContent}):\nBase: ${document.getElementById('res-ret-bruto').textContent}\nRetenido: ${document.getElementById('res-ret-monto').textContent}\nLíquido: ${document.getElementById('res-ret-liquido').textContent}`;
+      navigator.clipboard.writeText(t).then(() => alert('Copiado al portapapeles'));
+    }
+  </script>
+</body>
+</html>
