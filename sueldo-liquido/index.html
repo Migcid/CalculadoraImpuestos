@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Sueldo Líquido Chile 2026 — Descuentos AFP, Salud y AFC</title>
+  <meta name="description" content="Calcula tu sueldo líquido en Chile a partir de tu sueldo base imponible. Incluye descuentos de AFP, Fonasa (7%) o Isapre, Seguro de Cesantía y Gratificación Legal.">
+  <meta name="robots" content="index, follow">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Calculadora de Sueldo Líquido Chile",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CLP" }
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Calculadora de Sueldo Líquido Chile 2026</h1>
+    <p>Estima tu remuneración líquida mensual considerando AFP, Salud (Fonasa/Isapre), Seguro de Cesantía y asignaciones no imponibles.</p>
+    <nav class="main-nav">
+      <a href="../">Honorarios</a>
+      <a href="../calculadora-iva/">IVA (19%)</a>
+      <a href="../retenciones/">Retenciones</a>
+      <a href="../conversor-uf-utm/">UF / UTM Hoy</a>
+      <a href="./" class="active">Sueldo Líquido</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="ad-slot">Espacio AdSense Responsivo Superior</div>
+
+    <section class="calc-card">
+      <h2 class="calc-title">Simulador de Liquidación de Sueldo</h2>
+      <p class="calc-subtitle">Ingresa tu sueldo base y selecciona tu previsión y sistema de salud.</p>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="sue-base">Sueldo Base Mensual ($ CLP)</label>
+          <input type="number" id="sue-base" placeholder="Ej: 850000" min="0" oninput="calcularSueldo()">
+        </div>
+
+        <div class="form-group">
+          <label for="sue-gratificacion">Gratificación Legal (Art. 50)</label>
+          <select id="sue-gratificacion" onchange="calcularSueldo()">
+            <option value="si" selected>Sí — 25% con tope (4,75 IMM / 12)</option>
+            <option value="no">No incluida / Ya incluida en base</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="sue-afp">AFP (10% + Comisión vigente)</label>
+          <select id="sue-afp" onchange="calcularSueldo()">
+            <option value="0.1049">AFP Uno (10,49%)</option>
+            <option value="0.1058">AFP Modelo (10,58%)</option>
+            <option value="0.1116">AFP PlanVital (11,16%)</option>
+            <option value="0.1127">AFP Habitat (11,27%)</option>
+            <option value="0.1144">AFP Capital (11,44%)</option>
+            <option value="0.1144">AFP Cuprum (11,44%)</option>
+            <option value="0.1145" selected>AFP ProVida (11,45%)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="sue-salud">Sistema de Salud</label>
+          <select id="sue-salud" onchange="toggleIsapre(); calcularSueldo();">
+            <option value="fonasa" selected>Fonasa (7% legal)</option>
+            <option value="isapre">Isapre (Monto plan en $ CLP)</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="grupo-isapre" style="display:none;">
+          <label for="sue-isapre-monto">Valor Plan Isapre ($ CLP)</label>
+          <input type="number" id="sue-isapre-monto" placeholder="Ej: 95000" min="0" oninput="calcularSueldo()">
+        </div>
+
+        <div class="form-group">
+          <label for="sue-contrato">Tipo de Contrato (AFC)</label>
+          <select id="sue-contrato" onchange="calcularSueldo()">
+            <option value="0.006" selected>Indefinido (0,6% trabajador)</option>
+            <option value="0">Plazo Fijo (0% trabajador)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="sue-no-imp">Colación + Movilización (No imponible $)</label>
+          <input type="number" id="sue-no-imp" placeholder="Ej: 60000" min="0" oninput="calcularSueldo()">
+        </div>
+      </div>
+
+      <div class="results-box">
+        <div class="result-row">
+          <span class="result-label">Total Haberes Imponibles (Base + Gratificación):</span>
+          <span class="result-value" id="res-sue-imp">$0</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Descuento AFP:</span>
+          <span class="result-value" id="res-sue-afp">-$0</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Descuento Salud:</span>
+          <span class="result-value" id="res-sue-salud">-$0</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Seguro de Cesantía (AFC):</span>
+          <span class="result-value" id="res-sue-afc">-$0</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Haberes No Imponibles:</span>
+          <span class="result-value" id="res-sue-noimp">+$0</span>
+        </div>
+        <div class="result-row highlight">
+          <span class="result-label">Sueldo Líquido Estimado a Pago:</span>
+          <span class="result-value" id="res-sue-liquido">$0</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-copy" onclick="copiar()">Copiar simulación</button>
+        <button class="btn-clear" onclick="limpiar()">Limpiar</button>
+      </div>
+
+      <div class="coffee-box">
+        <p>☕ <strong>¿Te sirvió este cálculo?</strong> Mantengo esta herramienta gratis y actualizada. Si te ahorró tiempo, puedes invitarme un café:</p>
+        <a href="https://mpago.la/TU_LINK_AQUI" target="_blank" rel="noopener noreferrer" class="btn-mp">Invitar un café vía Mercado Pago</a>
+      </div>
+    </section>
+
+    <div class="ad-slot">Espacio AdSense Intermedio</div>
+
+    <article class="seo-content">
+      <h2>¿Cómo se calcula el sueldo líquido en Chile?</h2>
+      <p>El sueldo líquido corresponde al dinero efectivo que recibe el trabajador en su cuenta bancaria luego de aplicar los descuentos previsionales y de salud obligatorios sobre su <strong>remuneración imponible</strong>:</p>
+      <ul>
+        <li><strong>AFP (Cotización Obligatoria + Comisión):</strong> Corresponde al 10% destinado a la cuenta de capitalización individual más la comisión administrativa de cada AFP (entre 0,49% y 1,45%).</li>
+        <li><strong>Salud (7% Legal o Plan Isapre):</strong> En Fonasa se descuenta exactamente el 7% del total imponible. En Isapre se descuenta el valor pactado en UF (con mínimo legal del 7%).</li>
+        <li><strong>Seguro de Cesantía (AFC):</strong> En contratos indefinidos, el trabajador aporta un 0,6% de su sueldo imponible. En contratos a plazo fijo, el aporte lo cubre íntegramente el empleador.</li>
+        <li><strong>Haberes no imponibles:</strong> Asignaciones como colación, movilización o viáticos razonables se suman al final sin sufrir descuentos previsionales ni tributarios.</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer>
+    <p>Calculadoras Tributarias Chile — Simulación referencial. No incluye Impuesto Único de Segunda Categoría para rentas altas.</p>
+    <p style="margin-top:0.5rem;">
+      <a href="../privacidad.html">Política de Privacidad</a> |
+      <a href="../aviso-legal.html">Aviso Legal</a> |
+      <a href="../contacto.html">Contacto</a>
+    </p>
+  </footer>
+
+  <script>
+    const clp = new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 });
+    // Tope gratificación mensual referencial (4.75 IMM / 12 con IMM ~$539.000)
+    const TOPE_GRATIFICACION = 213354;
+
+    function toggleIsapre() {
+      const esIsapre = document.getElementById('sue-salud').value === 'isapre';
+      document.getElementById('grupo-isapre').style.display = esIsapre ? 'flex' : 'none';
+    }
+
+    function calcularSueldo() {
+      const base = parseFloat(document.getElementById('sue-base').value) || 0;
+      const conGrat = document.getElementById('sue-gratificacion').value === 'si';
+      const tasaAfp = parseFloat(document.getElementById('sue-afp').value);
+      const tipoSalud = document.getElementById('sue-salud').value;
+      const montoIsapre = parseFloat(document.getElementById('sue-isapre-monto').value) || 0;
+      const tasaAfc = parseFloat(document.getElementById('sue-contrato').value);
+      const noImp = parseFloat(document.getElementById('sue-no-imp').value) || 0;
+
+      if (base <= 0) {
+        ['res-sue-imp','res-sue-afp','res-sue-salud','res-sue-afc','res-sue-noimp','res-sue-liquido'].forEach(id => {
+          document.getElementById(id).textContent = '$0';
+        });
+        return;
+      }
+
+      const gratificacion = conGrat ? Math.min(Math.round(base * 0.25), TOPE_GRATIFICACION) : 0;
+      const imponible = base + gratificacion;
+
+      const descAfp = Math.round(imponible * tasaAfp);
+      const saludMinima = Math.round(imponible * 0.07);
+      const descSalud = tipoSalud === 'fonasa' ? saludMinima : Math.max(saludMinima, montoIsapre);
+      const descAfc = Math.round(imponible * tasaAfc);
+
+      const liquido = imponible - descAfp - descSalud - descAfc + noImp;
+
+      document.getElementById('res-sue-imp').textContent = clp.format(imponible);
+      document.getElementById('res-sue-afp').textContent = '-' + clp.format(descAfp);
+      document.getElementById('res-sue-salud').textContent = '-' + clp.format(descSalud);
+      document.getElementById('res-sue-afc').textContent = '-' + clp.format(descAfc);
+      document.getElementById('res-sue-noimp').textContent = '+' + clp.format(noImp);
+      document.getElementById('res-sue-liquido').textContent = clp.format(liquido);
+    }
+
+    function limpiar() {
+      document.getElementById('sue-base').value = '';
+      document.getElementById('sue-no-imp').value = '';
+      document.getElementById('sue-isapre-monto').value = '';
+      calcularSueldo();
+    }
+
+    function copiar() {
+      const t = `Simulación Sueldo Líquido Chile:\nTotal Imponible: ${document.getElementById('res-sue-imp').textContent}\nAFP: ${document.getElementById('res-sue-afp').textContent}\nSalud: ${document.getElementById('res-sue-salud').textContent}\nAFC: ${document.getElementById('res-sue-afc').textContent}\nSueldo Líquido Estimado: ${document.getElementById('res-sue-liquido').textContent}`;
+      navigator.clipboard.writeText(t).then(() => alert('Simulación copiada al portapapeles'));
+    }
+  </script>
+</body>
+          </html>
+          
