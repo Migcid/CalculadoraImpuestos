@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conversor UF y UTM a Pesos Chilenos Hoy (2026) — Valor Actualizado</title>
+  <meta name="description" content="Convierte UF, UTM y Dólar observado a Pesos Chilenos ($ CLP) y viceversa con el valor oficial actualizado hoy en Chile.">
+  <meta name="robots" content="index, follow">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Conversor UF, UTM y Dólar Chile",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CLP" }
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Conversor UF, UTM y Dólar a Pesos Chilenos</h1>
+    <p>Calcula al instante equivalencias en Pesos Chilenos ($ CLP) con el valor oficial del día en Chile.</p>
+    <nav class="main-nav">
+      <a href="../">Honorarios</a>
+      <a href="../calculadora-iva/">IVA (19%)</a>
+      <a href="../retenciones/">Retenciones</a>
+      <a href="./" class="active">UF / UTM Hoy</a>
+      <a href="../sueldo-liquido/">Sueldo Líquido</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="ad-slot">Espacio AdSense Responsivo Superior</div>
+
+    <section class="calc-card">
+      <h2 class="calc-title">Calculadora de Indicadores Económicos Chile</h2>
+      <p class="calc-subtitle" id="estado-api">Obteniendo valores oficiales del día...</p>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="ind-tipo">Indicador económico</label>
+          <select id="ind-tipo" onchange="actualizarValorReferencia()">
+            <option value="uf">UF (Unidad de Fomento)</option>
+            <option value="utm">UTM (Unidad Tributaria Mensual)</option>
+            <option value="dolar">Dólar Observado (USD)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="ind-direccion">Dirección de conversión</label>
+          <select id="ind-direccion" onchange="convertirIndicador()">
+            <option value="a_clp">De UF / UTM / USD → a Pesos ($ CLP)</option>
+            <option value="desde_clp">De Pesos ($ CLP) → a UF / UTM / USD</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="ind-cantidad">Cantidad a convertir</label>
+          <input type="number" id="ind-cantidad" placeholder="Ej: 10" step="any" min="0" oninput="convertirIndicador()">
+        </div>
+
+        <div class="form-group">
+          <label for="ind-valor-unidad">Valor del indicador hoy ($ CLP)</label>
+          <input type="number" id="ind-valor-unidad" step="any" min="0" oninput="convertirIndicador()">
+        </div>
+      </div>
+
+      <div class="results-box">
+        <div class="result-row">
+          <span class="result-label">Valor de referencia aplicado:</span>
+          <span class="result-value" id="res-ind-ref">$0</span>
+        </div>
+        <div class="result-row highlight">
+          <span class="result-label">Resultado de la conversión:</span>
+          <span class="result-value" id="res-ind-total">$0</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-copy" onclick="copiar()">Copiar resultado</button>
+        <button class="btn-clear" onclick="document.getElementById('ind-cantidad').value='';convertirIndicador();">Limpiar</button>
+      </div>
+
+      <div class="coffee-box">
+        <p>☕ <strong>¿Te sirvió este cálculo?</strong> Mantengo esta herramienta gratis y actualizada. Si te ahorró tiempo, puedes invitarme un café:</p>
+        <a href="https://mpago.la/TU_LINK_AQUI" target="_blank" rel="noopener noreferrer" class="btn-mp">Invitar un café vía Mercado Pago</a>
+      </div>
+    </section>
+
+    <div class="ad-slot">Espacio AdSense Intermedio</div>
+
+    <article class="seo-content">
+      <h2>¿Qué son la UF y la UTM en Chile y para qué se utilizan?</h2>
+      <p>En Chile existen unidades reajustables según la inflación (IPC) que permiten mantener el poder adquisitivo en contratos, créditos y obligaciones tributarias:</p>
+      <ul>
+        <li><strong>Unidad de Fomento (UF):</strong> Se reajusta diariamente según la variación del IPC del mes anterior. Se utiliza principalmente en créditos hipotecarios, arriendos, planes de salud (Isapres), seguros y compra de propiedades.</li>
+        <li><strong>Unidad Tributaria Mensual (UTM):</strong> Se actualiza una vez al mes y se emplea para calcular multas, impuestos (como el Impuesto Único de Segunda Categoría), aranceles y trámites ante el SII o municipalidades.</li>
+      </ul>
+      <div class="formula-box">
+        Fórmula: Monto en Pesos ($ CLP) = Cantidad en UF × Valor de la UF del día.
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>Calculadoras Tributarias Chile — Valores referenciales obtenidos vía mindicador.cl (Banco Central / SII).</p>
+    <p style="margin-top:0.5rem;">
+      <a href="../privacidad.html">Política de Privacidad</a> |
+      <a href="../aviso-legal.html">Aviso Legal</a> |
+      <a href="../contacto.html">Contacto</a>
+    </p>
+  </footer>
+
+  <script>
+    const clp = new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 });
+    const dec = new Intl.NumberFormat('es-CL', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+
+    // Valores de respaldo aproximados en caso de falla de red
+    let indicadores = { uf: 39850, utm: 69750, dolar: 940 };
+
+    async function cargarIndicadores() {
+      try {
+        const resp = await fetch('https://mindicador.cl/api');
+        const data = await resp.json();
+        indicadores.uf = data.uf.valor;
+        indicadores.utm = data.utm.valor;
+        indicadores.dolar = data.dolar.valor;
+        const fecha = new Date(data.fecha).toLocaleDateString('es-CL');
+        document.getElementById('estado-api').textContent = `Valores oficiales actualizados (${fecha}) — Puedes editar el valor manualmente si lo deseas.`;
+      } catch (e) {
+        document.getElementById('estado-api').textContent = 'Modo sin conexión: verifica o ajusta el valor del indicador en el recuadro.';
+      }
+      actualizarValorReferencia();
+    }
+
+    function actualizarValorReferencia() {
+      const tipo = document.getElementById('ind-tipo').value;
+      document.getElementById('ind-valor-unidad').value = indicadores[tipo];
+      convertirIndicador();
+    }
+
+    function convertirIndicador() {
+      const tipo = document.getElementById('ind-tipo').value.toUpperCase();
+      const dir = document.getElementById('ind-direccion').value;
+      const cant = parseFloat(document.getElementById('ind-cantidad').value) || 0;
+      const valUnidad = parseFloat(document.getElementById('ind-valor-unidad').value) || 0;
+
+      document.getElementById('res-ind-ref').textContent = `${clp.format(valUnidad)} (1 ${tipo})`;
+
+      if (cant <= 0 || valUnidad <= 0) {
+        document.getElementById('res-ind-total').textContent = dir === 'a_clp' ? '$0' : `0,00 ${tipo}`;
+        return;
+      }
+
+      if (dir === 'a_clp') {
+        const totalCLP = Math.round(cant * valUnidad);
+        document.getElementById('res-ind-total').textContent = clp.format(totalCLP);
+      } else {
+        const totalUnidades = cant / valUnidad;
+        document.getElementById('res-ind-total').textContent = `${dec.format(totalUnidades)} ${tipo}`;
+      }
+    }
+
+    function copiar() {
+      const t = `Conversión Indicador Chile:\nReferencia: ${document.getElementById('res-ind-ref').textContent}\nResultado: ${document.getElementById('res-ind-total').textContent}`;
+      navigator.clipboard.writeText(t).then(() => alert('Resultado copiado al portapapeles'));
+    }
+
+    cargarIndicadores();
+  </script>
+</body>
+</html>
