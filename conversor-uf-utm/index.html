@@ -39,6 +39,7 @@
       <p class="calc-subtitle" id="estado-api">Obteniendo valores oficiales del día...</p>
 
       <div class="form-grid">
+        <!-- 1. Indicador económico -->
         <div class="form-group">
           <label for="ind-tipo">Indicador económico</label>
           <select id="ind-tipo" onchange="actualizarValorReferencia()">
@@ -48,25 +49,29 @@
           </select>
         </div>
 
-        <div class="form-group">
-          <label for="ind-direccion">Dirección de conversión</label>
-          <select id="ind-direccion" onchange="convertirIndicador()">
-            <option value="a_clp">De UF / UTM / USD → a Pesos ($ CLP)</option>
-            <option value="desde_clp">De Pesos ($ CLP) → a UF / UTM / USD</option>
-          </select>
-        </div>
-
+        <!-- 2. Cantidad que se ingresa -->
         <div class="form-group">
           <label for="ind-cantidad">Cantidad a convertir</label>
           <input type="number" id="ind-cantidad" placeholder="Ej: 10" step="any" min="0" oninput="convertirIndicador()">
         </div>
 
+        <!-- 3. Dirección de conversión ("Convertir a:") -->
+        <div class="form-group">
+          <label for="ind-direccion">Convertir a:</label>
+          <select id="ind-direccion" onchange="convertirIndicador()">
+            <option value="a_clp">Pesos Chilenos ($ CLP)</option>
+            <option value="desde_clp">Unidad del indicador (UF / UTM / USD)</option>
+          </select>
+        </div>
+
+        <!-- 4. Valor del indicador -->
         <div class="form-group">
           <label for="ind-valor-unidad">Valor del indicador hoy ($ CLP)</label>
           <input type="number" id="ind-valor-unidad" step="any" min="0" oninput="convertirIndicador()">
         </div>
       </div>
 
+      <!-- 5. Resultados abajo -->
       <div class="results-box">
         <div class="result-row">
           <span class="result-label">Valor de referencia aplicado:</span>
@@ -117,7 +122,6 @@
     const clp = new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 });
     const dec = new Intl.NumberFormat('es-CL', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
 
-    // Valores de respaldo aproximados en caso de falla de red
     let indicadores = { uf: 39850, utm: 69750, dolar: 940 };
 
     async function cargarIndicadores() {
@@ -137,7 +141,13 @@
 
     function actualizarValorReferencia() {
       const tipo = document.getElementById('ind-tipo').value;
+      const tipoMayus = tipo.toUpperCase();
       document.getElementById('ind-valor-unidad').value = indicadores[tipo];
+      
+      // Actualiza dinámicamente el texto de la segunda opción en "Convertir a:"
+      const selectDir = document.getElementById('ind-direccion');
+      selectDir.options[1].text = `${tipoMayus} (${tipo === 'uf' ? 'Unidad de Fomento' : tipo === 'utm' ? 'Unidad Tributaria Mensual' : 'Dólares USD'})`;
+      
       convertirIndicador();
     }
 
