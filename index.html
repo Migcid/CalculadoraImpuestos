@@ -1,32 +1,32 @@
-<!-- SPLASH SCREEN ANIMADO (GOTA Y CHARCO) -->
+<!-- SPLASH SCREEN GRANDE Y PAUSADO (GOTA Y CHARCO) -->
 <div id="splash-screen">
   <div class="splash-content">
     <div class="water-scene">
-      <!-- Escena de agua animada -->
-      <svg viewBox="0 0 200 200" width="180" height="180">
-        <!-- Sombra sutil del agua -->
-        <ellipse cx="100" cy="140" rx="35" ry="8" fill="#0d3b66" opacity="0.15" />
-        
-        <!-- Ondas del charco (ripples) -->
-        <circle class="ripple ripple-1" cx="100" cy="140" r="0" fill="none" stroke="#60a5fa" stroke-width="2.5" opacity="0" />
-        <circle class="ripple ripple-2" cx="100" cy="140" r="0" fill="none" stroke="#93c5fd" stroke-width="2" opacity="0" />
-        <circle class="ripple ripple-3" cx="100" cy="140" r="0" fill="none" stroke="#3b82f6" stroke-width="1.5" opacity="0" />
-        
-        <!-- Superficie del charco estática inicial -->
-        <ellipse class="puddle-base" cx="100" cy="140" rx="28" ry="6" fill="none" stroke="#3b82f6" stroke-width="1.5" opacity="0.4" />
-        
-        <!-- Gota cayendo -->
-        <path class="water-drop" d="M100,15 C104,25 107,35 107,42 C107,46.5 103.5,50 100,50 C96.5,50 93,46.5 93,42 C93,35 96,25 100,15 Z" fill="#3b82f6" />
-        
-        <!-- Pequeño salpicón de impacto -->
-        <circle class="splash-droplet droplet-l" cx="90" cy="132" r="2.5" fill="#60a5fa" opacity="0" />
-        <circle class="splash-droplet droplet-r" cx="110" cy="132" r="2.5" fill="#60a5fa" opacity="0" />
+      <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid meet">
+        <!-- Base del charco -->
+        <ellipse cx="300" cy="310" rx="110" ry="22" fill="#082846" opacity="0.35" />
+        <ellipse class="puddle-base" cx="300" cy="310" rx="85" ry="17" fill="none" stroke="#60a5fa" stroke-width="2.5" opacity="0.45" />
+
+        <!-- Ondas expansivas grandes -->
+        <ellipse class="ripple ripple-1" cx="300" cy="310" rx="30" ry="6" fill="none" stroke="#93c5fd" stroke-width="4" opacity="0" />
+        <ellipse class="ripple ripple-2" cx="300" cy="310" rx="30" ry="6" fill="none" stroke="#60a5fa" stroke-width="3.5" opacity="0" />
+        <ellipse class="ripple ripple-3" cx="300" cy="310" rx="30" ry="6" fill="none" stroke="#3b82f6" stroke-width="3" opacity="0" />
+        <ellipse class="ripple ripple-4" cx="300" cy="310" rx="30" ry="6" fill="none" stroke="#bfdbfe" stroke-width="2" opacity="0" />
+
+        <!-- Salpicaduras grandes al impactar -->
+        <circle class="splash-droplet droplet-l1" cx="275" cy="295" r="6" fill="#93c5fd" opacity="0" />
+        <circle class="splash-droplet droplet-l2" cx="255" cy="302" r="4" fill="#60a5fa" opacity="0" />
+        <circle class="splash-droplet droplet-r1" cx="325" cy="295" r="6" fill="#93c5fd" opacity="0" />
+        <circle class="splash-droplet droplet-r2" cx="345" cy="302" r="4" fill="#60a5fa" opacity="0" />
+        <circle class="splash-droplet droplet-c"  cx="300" cy="290" r="5" fill="#bfdbfe" opacity="0" />
+
+        <!-- Gota de agua grande -->
+        <path class="water-drop" d="M300,20 C314,52 324,78 324,96 C324,110 313,120 300,120 C287,120 276,110 276,96 C276,78 286,52 300,20 Z" fill="#60a5fa" />
       </svg>
     </div>
-    
-    <!-- Texto de bienvenida -->
+
+    <!-- Texto grande de bienvenida -->
     <div class="splash-welcome-box">
-      <p class="splash-sub">Cargando herramientas...</p>
       <h1 class="splash-title">
         <span>Bienvenido a</span>
         <strong class="brand-name">Calculadoras</strong>
@@ -36,25 +36,21 @@
 </div>
 
 <style>
-  /* ESTILOS DEL SPLASH SCREEN */
   #splash-screen {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: #0f4c81; /* Color principal de tu web */
-    background-image: radial-gradient(circle at center, #135d9d 0%, #0a365c 100%);
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(circle at 50% 45%, #135d9d 0%, #092c4c 100%);
     display: flex;
     justify-content: center;
     align-items: center;
     z-index: 99999;
     opacity: 1;
-    transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.6s;
+    transition: opacity 0.9s ease, visibility 0.9s;
     overflow: hidden;
   }
 
-  /* Cuando termina la animación */
   #splash-screen.fade-out {
     opacity: 0;
     visibility: hidden;
@@ -62,145 +58,138 @@
   }
 
   .splash-content {
+    width: 100%;
+    max-width: 680px;
+    padding: 1rem;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 1.5rem;
   }
 
   .water-scene {
-    position: relative;
-    width: 180px;
-    height: 180px;
+    width: 100%;
+    max-width: 560px;
   }
 
-  /* Animación Gota Cayendo */
+  .water-scene svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Gota cayendo más lento (1.7 segundos) */
   .water-drop {
-    transform-origin: 100px 42px;
-    animation: dropFall 1s cubic-bezier(0.6, 0.04, 0.98, 0.33) forwards;
+    transform-origin: 300px 96px;
+    animation: dropFallSlow 1.7s cubic-bezier(0.55, 0.05, 0.85, 0.35) forwards;
   }
 
-  @keyframes dropFall {
+  @keyframes dropFallSlow {
     0% {
-      transform: translateY(-80px) scale(0.7, 1.2);
+      transform: translateY(-130px) scale(0.85, 1.15);
       opacity: 0;
     }
-    10% {
+    15% {
       opacity: 1;
     }
-    85% {
-      transform: translateY(118px) scale(0.9, 1.1);
+    82% {
+      transform: translateY(195px) scale(0.92, 1.12);
       opacity: 1;
     }
-    90% {
-      transform: translateY(124px) scale(1.3, 0.6);
+    92% {
+      transform: translateY(215px) scale(1.45, 0.55);
       opacity: 1;
     }
     100% {
-      transform: translateY(126px) scale(0);
+      transform: translateY(220px) scale(0);
       opacity: 0;
     }
   }
 
-  /* Animación Ondas del Charco (Ripples) */
+  /* Ondas del charco grandes y pausadas */
   .ripple {
-    transform-origin: 100px 140px;
+    transform-origin: 300px 310px;
   }
 
-  .ripple-1 {
-    animation: expandRipple 1.6s cubic-bezier(0.1, 0.8, 0.3, 1) 0.88s forwards;
-  }
+  .ripple-1 { animation: expandWave 2.6s ease-out 1.52s forwards; }
+  .ripple-2 { animation: expandWave 2.8s ease-out 1.85s forwards; }
+  .ripple-3 { animation: expandWave 3.0s ease-out 2.20s forwards; }
+  .ripple-4 { animation: expandWave 3.2s ease-out 2.55s forwards; }
 
-  .ripple-2 {
-    animation: expandRipple 1.8s cubic-bezier(0.1, 0.7, 0.3, 1) 1.05s forwards;
-  }
-
-  .ripple-3 {
-    animation: expandRipple 1.5s cubic-bezier(0.1, 0.6, 0.3, 1) 1.25s forwards;
-  }
-
-  @keyframes expandRipple {
+  @keyframes expandWave {
     0% {
-      transform: scale(0);
-      opacity: 0.8;
-      stroke-width: 3;
+      transform: scale(0.3);
+      opacity: 0.9;
     }
-    50% {
-      opacity: 0.6;
+    40% {
+      opacity: 0.75;
     }
     100% {
-      transform: scale(6.5);
-      opacity: 0;
-      stroke-width: 0.5;
-    }
-  }
-
-  /* Salpicaduras laterales de impacto */
-  .droplet-l {
-    animation: splashLeft 0.5s ease-out 0.88s forwards;
-  }
-  .droplet-r {
-    animation: splashRight 0.5s ease-out 0.88s forwards;
-  }
-
-  @keyframes splashLeft {
-    0% {
-      transform: translate(0, 0) scale(1);
-      opacity: 1;
-    }
-    100% {
-      transform: translate(-18px, -22px) scale(0.3);
+      transform: scale(9.5);
       opacity: 0;
     }
   }
 
-  @keyframes splashRight {
-    0% {
-      transform: translate(0, 0) scale(1);
-      opacity: 1;
-    }
-    100% {
-      transform: translate(18px, -22px) scale(0.3);
-      opacity: 0;
-    }
+  /* Salpicaduras grandes */
+  .droplet-l1 { animation: splashL1 0.9s ease-out 1.52s forwards; }
+  .droplet-l2 { animation: splashL2 1.0s ease-out 1.55s forwards; }
+  .droplet-r1 { animation: splashR1 0.9s ease-out 1.52s forwards; }
+  .droplet-r2 { animation: splashR2 1.0s ease-out 1.55s forwards; }
+  .droplet-c  { animation: splashC  0.85s ease-out 1.52s forwards; }
+
+  @keyframes splashL1 {
+    0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+    50%  { transform: translate(-35px, -55px) scale(0.9); opacity: 1; }
+    100% { transform: translate(-55px, 10px) scale(0.2); opacity: 0; }
+  }
+  @keyframes splashL2 {
+    0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+    50%  { transform: translate(-55px, -35px) scale(0.8); opacity: 1; }
+    100% { transform: translate(-80px, 12px) scale(0.2); opacity: 0; }
+  }
+  @keyframes splashR1 {
+    0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+    50%  { transform: translate(35px, -55px) scale(0.9); opacity: 1; }
+    100% { transform: translate(55px, 10px) scale(0.2); opacity: 0; }
+  }
+  @keyframes splashR2 {
+    0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+    50%  { transform: translate(55px, -35px) scale(0.8); opacity: 1; }
+    100% { transform: translate(80px, 12px) scale(0.2); opacity: 0; }
+  }
+  @keyframes splashC {
+    0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+    50%  { transform: translate(0, -68px) scale(0.85); opacity: 1; }
+    100% { transform: translate(0, 5px) scale(0.2); opacity: 0; }
   }
 
-  /* Textos */
+  /* Texto grande de bienvenida */
   .splash-welcome-box {
+    margin-top: -1.5rem;
     opacity: 0;
-    transform: translateY(20px);
-    animation: revealText 0.8s cubic-bezier(0.25, 1, 0.5, 1) 1.2s forwards;
-  }
-
-  .splash-sub {
-    color: #93c5fd;
-    font-size: 0.85rem;
-    font-weight: 500;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 0.3rem;
+    transform: translateY(25px);
+    animation: revealWelcome 1.1s ease-out 2.1s forwards;
   }
 
   .splash-title {
-    color: #ffffff;
-    font-size: 1.5rem;
+    color: #e0f2fe;
+    font-size: clamp(1.7rem, 5vw, 2.4rem);
     font-weight: 300;
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.2rem;
+    gap: 0.3rem;
   }
 
   .brand-name {
-    font-size: 2rem;
+    font-size: clamp(2.6rem, 8vw, 4rem);
     font-weight: 800;
     color: #ffffff;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
-    letter-spacing: 0.5px;
+    letter-spacing: 1px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
   }
 
-  @keyframes revealText {
+  @keyframes revealWelcome {
     to {
       opacity: 1;
       transform: translateY(0);
@@ -209,18 +198,12 @@
 </style>
 
 <script>
-  // CONTROL DE DESVANECIMIENTO DEL SPLASH SCREEN
   document.addEventListener("DOMContentLoaded", () => {
     const splash = document.getElementById("splash-screen");
-    
-    // El splash dura 3 segundos totales (animación de gota + ondas + bienvenida)
+    // Duración total: 5.2 segundos antes de desvanecer suavemente
     setTimeout(() => {
       splash.classList.add("fade-out");
-      
-      // Limpieza del DOM tras desaparecer
-      setTimeout(() => {
-        splash.remove();
-      }, 600);
-    }, 3000);
+      setTimeout(() => splash.remove(), 900);
+    }, 5200);
   });
 </script>
