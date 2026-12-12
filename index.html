@@ -1,153 +1,226 @@
-<!DOCTYPE html>
-<html lang="es-CL">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Calculadora Boleta de Honorarios Chile 2026 (Retención 15,25% SII)</title>
-  <meta name="description" content="Calcula gratis tu Boleta de Honorarios en Chile para 2026 con retención del 15,25% del SII. Convierte de monto Líquido a Bruto y de Bruto a Líquido al instante.">
-  <meta name="robots" content="index, follow">
-  <link rel="stylesheet" href="style.css">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Calculadora Boleta de Honorarios Chile 2026",
-    "applicationCategory": "FinanceApplication",
-    "operatingSystem": "All",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CLP" }
+<!-- SPLASH SCREEN ANIMADO (GOTA Y CHARCO) -->
+<div id="splash-screen">
+  <div class="splash-content">
+    <div class="water-scene">
+      <!-- Escena de agua animada -->
+      <svg viewBox="0 0 200 200" width="180" height="180">
+        <!-- Sombra sutil del agua -->
+        <ellipse cx="100" cy="140" rx="35" ry="8" fill="#0d3b66" opacity="0.15" />
+        
+        <!-- Ondas del charco (ripples) -->
+        <circle class="ripple ripple-1" cx="100" cy="140" r="0" fill="none" stroke="#60a5fa" stroke-width="2.5" opacity="0" />
+        <circle class="ripple ripple-2" cx="100" cy="140" r="0" fill="none" stroke="#93c5fd" stroke-width="2" opacity="0" />
+        <circle class="ripple ripple-3" cx="100" cy="140" r="0" fill="none" stroke="#3b82f6" stroke-width="1.5" opacity="0" />
+        
+        <!-- Superficie del charco estática inicial -->
+        <ellipse class="puddle-base" cx="100" cy="140" rx="28" ry="6" fill="none" stroke="#3b82f6" stroke-width="1.5" opacity="0.4" />
+        
+        <!-- Gota cayendo -->
+        <path class="water-drop" d="M100,15 C104,25 107,35 107,42 C107,46.5 103.5,50 100,50 C96.5,50 93,46.5 93,42 C93,35 96,25 100,15 Z" fill="#3b82f6" />
+        
+        <!-- Pequeño salpicón de impacto -->
+        <circle class="splash-droplet droplet-l" cx="90" cy="132" r="2.5" fill="#60a5fa" opacity="0" />
+        <circle class="splash-droplet droplet-r" cx="110" cy="132" r="2.5" fill="#60a5fa" opacity="0" />
+      </svg>
+    </div>
+    
+    <!-- Texto de bienvenida -->
+    <div class="splash-welcome-box">
+      <p class="splash-sub">Cargando herramientas...</p>
+      <h1 class="splash-title">
+        <span>Bienvenido a</span>
+        <strong class="brand-name">Calculadoras</strong>
+      </h1>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* ESTILOS DEL SPLASH SCREEN */
+  #splash-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #0f4c81; /* Color principal de tu web */
+    background-image: radial-gradient(circle at center, #135d9d 0%, #0a365c 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+    opacity: 1;
+    transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.6s;
+    overflow: hidden;
   }
-  </script>
-</head>
-<body>
-  <header>
-    <h1>Calculadora Boleta de Honorarios Chile 2026</h1>
-    <p>Calcula el monto bruto o líquido exacto con la retención vigente del 15,25% del SII (Ley 21.133).</p>
-    <nav class="main-nav">
-      <a href="./" class="active">Honorarios</a>
-      <a href="./calculadora-iva/">IVA (19%)</a>
-      <a href="./retenciones/">Retenciones</a>
-      <a href="./conversor-uf-utm/">UF / UTM Hoy</a>
-      <a href="./sueldo-liquido/">Sueldo Líquido</a>
-    </nav>
-  </header>
 
-  <main class="container">
-    <div class="ad-slot">Espacio AdSense Responsivo Superior</div>
+  /* Cuando termina la animación */
+  #splash-screen.fade-out {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
 
-    <section class="calc-card">
-      <h2 class="calc-title">Simulador de Honorarios SII</h2>
-      <p class="calc-subtitle">Selecciona si conoces el monto líquido que deseas recibir o el total bruto de la boleta.</p>
+  .splash-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
+  }
 
-      <div class="form-grid">
-        <div class="form-group">
-          <label for="hon-monto">Monto en Pesos ($ CLP)</label>
-          <input type="number" id="hon-monto" placeholder="Ej: 500000" min="0" oninput="calcularHonorarios()">
-        </div>
-        <div class="form-group">
-          <label for="hon-modo">Tipo de cálculo</label>
-          <select id="hon-modo" onchange="calcularHonorarios()">
-            <option value="liquido_a_bruto">Quiero recibir este monto LÍQUIDO (calcular Bruto)</option>
-            <option value="bruto_a_liquido">Emitiré la boleta por este monto BRUTO (calcular Líquido)</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="hon-tasa">Año / Porcentaje de Retención</label>
-          <select id="hon-tasa" onchange="calcularHonorarios()">
-            <option value="0.1525" selected>Año 2026 — 15,25% (Vigente)</option>
-            <option value="0.145">Año 2025 — 14,50%</option>
-            <option value="0.16">Año 2027 — 16,00%</option>
-            <option value="0.17">Año 2028+ — 17,00% (Tope legal)</option>
-          </select>
-        </div>
-      </div>
+  .water-scene {
+    position: relative;
+    width: 180px;
+    height: 180px;
+  }
 
-      <div class="results-box">
-        <div class="result-row">
-          <span class="result-label">Monto Bruto (Total Boleta):</span>
-          <span class="result-value" id="res-hon-bruto">$0</span>
-        </div>
-        <div class="result-row">
-          <span class="result-label">Retención SII (<span id="res-hon-pct">15,25%</span>):</span>
-          <span class="result-value" id="res-hon-retencion">$0</span>
-        </div>
-        <div class="result-row highlight">
-          <span class="result-label">Monto Líquido a Recibir:</span>
-          <span class="result-value" id="res-hon-liquido">$0</span>
-        </div>
-      </div>
+  /* Animación Gota Cayendo */
+  .water-drop {
+    transform-origin: 100px 42px;
+    animation: dropFall 1s cubic-bezier(0.6, 0.04, 0.98, 0.33) forwards;
+  }
 
-      <div class="actions">
-        <button class="btn-copy" onclick="copiar()">Copiar desglose</button>
-        <button class="btn-clear" onclick="document.getElementById('hon-monto').value='';calcularHonorarios();">Limpiar</button>
-      </div>
-
-      <div class="coffee-box">
-        <p>☕ <strong>¿Te sirvió este cálculo?</strong> Mantengo esta herramienta gratis y actualizada. Si te ahorró tiempo, puedes invitarme un café:</p>
-        <a href="https://mpago.la/TU_LINK_AQUI" target="_blank" rel="noopener noreferrer" class="btn-mp">Invitar un café vía Mercado Pago</a>
-      </div>
-    </section>
-
-    <div class="ad-slot">Espacio AdSense Intermedio</div>
-
-    <article class="seo-content">
-      <h2>¿Cómo calcular una Boleta de Honorarios en Chile en 2026?</h2>
-      <p>De acuerdo con la <strong>Ley N° 21.133</strong>, la retención de impuestos en las boletas de honorarios electrónicas en Chile aumenta un 0,75% cada año para financiar las cotizaciones previsionales y de salud de los trabajadores independientes. Durante todo el año <strong>2026</strong>, la retención obligatoria es del <strong>15,25%</strong>.</p>
-      <h3>Fórmulas aplicadas</h3>
-      <ul>
-        <li><strong>De Líquido a Bruto:</strong> Divide el monto líquido pactado por <code>0,8475</code>.</li>
-        <li><strong>De Bruto a Líquido:</strong> Multiplica el monto total de la boleta por <code>0,8475</code>.</li>
-      </ul>
-      <div class="formula-box">Ejemplo: Para recibir $600.000 líquidos → $600.000 / 0,8475 = $707.965 Bruto.</div>
-      <table>
-        <thead>
-          <tr><th>Año</th><th>Retención SII</th><th>Factor Divisor</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>2025</td><td>14,50%</td><td>0,8550</td></tr>
-          <tr><td><strong>2026 (Actual)</strong></td><td><strong>15,25%</strong></td><td><strong>0,8475</strong></td></tr>
-          <tr><td>2027</td><td>16,00%</td><td>0,8400</td></tr>
-          <tr><td>2028+</td><td>17,00%</td><td>0,8300</td></tr>
-        </tbody>
-      </table>
-    </article>
-  </main>
-
-  <footer>
-    <p>Calculadoras Tributarias Chile — Herramienta informativa independiente del SII.</p>
-    <p style="margin-top:0.5rem;">
-      <a href="./privacidad.html">Política de Privacidad</a> |
-      <a href="./aviso-legal.html">Aviso Legal</a> |
-      <a href="./contacto.html">Contacto</a>
-    </p>
-  </footer>
-
-  <script>
-    const clp = new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 });
-    function calcularHonorarios() {
-      const monto = parseFloat(document.getElementById('hon-monto').value) || 0;
-      const modo = document.getElementById('hon-modo').value;
-      const tasa = parseFloat(document.getElementById('hon-tasa').value);
-      let bruto = 0, retencion = 0, liquido = 0;
-      if (monto > 0) {
-        if (modo === 'liquido_a_bruto') {
-          liquido = monto;
-          bruto = Math.round(liquido / (1 - tasa));
-          retencion = bruto - liquido;
-        } else {
-          bruto = monto;
-          retencion = Math.round(bruto * tasa);
-          liquido = bruto - retencion;
-        }
-      }
-      document.getElementById('res-hon-pct').textContent = (tasa * 100).toFixed(2).replace('.', ',') + '%';
-      document.getElementById('res-hon-bruto').textContent = clp.format(bruto);
-      document.getElementById('res-hon-retencion').textContent = clp.format(retencion);
-      document.getElementById('res-hon-liquido').textContent = clp.format(liquido);
+  @keyframes dropFall {
+    0% {
+      transform: translateY(-80px) scale(0.7, 1.2);
+      opacity: 0;
     }
-    function copiar() {
-      const t = `Boleta Honorarios (${document.getElementById('res-hon-pct').textContent}):\nBruto: ${document.getElementById('res-hon-bruto').textContent}\nRetención: ${document.getElementById('res-hon-retencion').textContent}\nLíquido: ${document.getElementById('res-hon-liquido').textContent}`;
-      navigator.clipboard.writeText(t).then(() => alert('Copiado al portapapeles'));
+    10% {
+      opacity: 1;
     }
-  </script>
-</body>
-</html>
+    85% {
+      transform: translateY(118px) scale(0.9, 1.1);
+      opacity: 1;
+    }
+    90% {
+      transform: translateY(124px) scale(1.3, 0.6);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(126px) scale(0);
+      opacity: 0;
+    }
+  }
+
+  /* Animación Ondas del Charco (Ripples) */
+  .ripple {
+    transform-origin: 100px 140px;
+  }
+
+  .ripple-1 {
+    animation: expandRipple 1.6s cubic-bezier(0.1, 0.8, 0.3, 1) 0.88s forwards;
+  }
+
+  .ripple-2 {
+    animation: expandRipple 1.8s cubic-bezier(0.1, 0.7, 0.3, 1) 1.05s forwards;
+  }
+
+  .ripple-3 {
+    animation: expandRipple 1.5s cubic-bezier(0.1, 0.6, 0.3, 1) 1.25s forwards;
+  }
+
+  @keyframes expandRipple {
+    0% {
+      transform: scale(0);
+      opacity: 0.8;
+      stroke-width: 3;
+    }
+    50% {
+      opacity: 0.6;
+    }
+    100% {
+      transform: scale(6.5);
+      opacity: 0;
+      stroke-width: 0.5;
+    }
+  }
+
+  /* Salpicaduras laterales de impacto */
+  .droplet-l {
+    animation: splashLeft 0.5s ease-out 0.88s forwards;
+  }
+  .droplet-r {
+    animation: splashRight 0.5s ease-out 0.88s forwards;
+  }
+
+  @keyframes splashLeft {
+    0% {
+      transform: translate(0, 0) scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: translate(-18px, -22px) scale(0.3);
+      opacity: 0;
+    }
+  }
+
+  @keyframes splashRight {
+    0% {
+      transform: translate(0, 0) scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: translate(18px, -22px) scale(0.3);
+      opacity: 0;
+    }
+  }
+
+  /* Textos */
+  .splash-welcome-box {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: revealText 0.8s cubic-bezier(0.25, 1, 0.5, 1) 1.2s forwards;
+  }
+
+  .splash-sub {
+    color: #93c5fd;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  .splash-title {
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 300;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .brand-name {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    letter-spacing: 0.5px;
+  }
+
+  @keyframes revealText {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+
+<script>
+  // CONTROL DE DESVANECIMIENTO DEL SPLASH SCREEN
+  document.addEventListener("DOMContentLoaded", () => {
+    const splash = document.getElementById("splash-screen");
+    
+    // El splash dura 3 segundos totales (animación de gota + ondas + bienvenida)
+    setTimeout(() => {
+      splash.classList.add("fade-out");
+      
+      // Limpieza del DOM tras desaparecer
+      setTimeout(() => {
+        splash.remove();
+      }, 600);
+    }, 3000);
+  });
+</script>
